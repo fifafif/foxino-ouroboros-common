@@ -18,6 +18,9 @@ namespace Ouroboros.Common.UI.Windows
                 var tab = target as Window;
                 foreach (Transform child in tab.transform.parent)
                 {
+                    var window = child.GetComponent<Window>();
+                    if (window == null) continue;
+                    
                     child.gameObject.SetActive(child == tab.transform);
                 }
             });
