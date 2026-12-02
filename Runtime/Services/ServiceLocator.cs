@@ -58,6 +58,13 @@ namespace Ouroboros.Common.Services
             return true;
         }
 
+        /// <summary>Checks for an optional service without logging a warning when it is missing.</summary>
+        public static bool IsRegistered<T>() where T : class
+        {
+            return serviceMap.TryGetValue(typeof(T), out var service)
+                && service is T;
+        }
+
         public static void WaitForService<T>(Action onServiceRegistered) where T : class
         {
             if (serviceRegisterdActionMap.TryGetValue(typeof(T), out var action))
