@@ -69,6 +69,24 @@ namespace Ouroboros.Common.UI.Windows
             return OpenWindow<T>(config);
         }
 
+        /// <summary>
+        /// Opens a window on top without hiding the current top window, which keeps running underneath.
+        /// </summary>
+        public T OpenOverlay<T>(WindowConfig config = null) where T : Window
+        {
+            var window = GetWindow<T>();
+            if (window == null)
+            {
+                Debug.LogError($"[WindowManager] Window not found! Type={typeof(T)}");
+                return null;
+            }
+
+            Logs.Debug<WindowsManager>($"Open Overlay {window}");
+            InitOpenedWindow(window, config);
+
+            return window;
+        }
+
         public Window OpenWindow(string id, WindowConfig config = null)
         {
             var window = GetWindow(id);
